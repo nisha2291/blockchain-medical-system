@@ -1,0 +1,23 @@
+@model IEnumerable<BlockchainMedicalSystem.Models.AuditLog>
+
+<h2>Audit Logs</h2>
+
+<table class="table">
+    <tr>
+        <th>Time</th>
+        <th>Actor</th>
+        <th>Action</th>
+        <th>Entity</th>
+        <th>Details</th>
+    </tr>
+@foreach (var l in Model)
+{
+    <tr>
+        <td>@l.Timestamp</td>
+        <td>@l.Actor</td>
+        <td>@l.Action</td>
+        <td>@l.EntityName</td>
+        <td>@l.Details</td>
+    </tr>
+}
+</table>

@@ -1,0 +1,30 @@
+@model List<BlockchainMedicalSystem.Models.TamperAlert>
+
+<h1>Tamper Alerts</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No alerts found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>DetectedAt</th>
+                <th>PatientId</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.DetectedAt</td>
+                <td>@a.PatientId</td>
+                <td>@a.Message</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

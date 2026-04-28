@@ -1,0 +1,37 @@
+@model BlockchainMedicalSystem.Models.Bill
+
+<h1>Add Patient Submitted Bill (Insurance)</h1>
+
+<form asp-action="AddPatientBill" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="PatientId" />
+    <input type="hidden" asp-for="CreatedBy" />
+    <input type="hidden" asp-for="Source" />
+
+    <div>
+        <label asp-for="Amount"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="BillDate"></label>
+        <input asp-for="BillDate" class="form-control" />
+        <span asp-validation-for="BillDate" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Save Patient Bill</button>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

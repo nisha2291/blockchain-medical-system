@@ -1,0 +1,13 @@
+<h2>Security Integrity Report</h2>
+
+<p><b>Patient:</b> @ViewBag.Patient.Name (ID: @ViewBag.Patient.PatientId)</p>
+
+@if (ViewBag.IsValid)
+{
+    <p style="color:green;"><b>✅ Blockchain Integrity VALID</b></p>
+}
+else
+{
+    <p style="color:red;"><b>❌ Blockchain Integrity BROKEN</b></p>
+    <p>Tamper alert logged.</p>
+}

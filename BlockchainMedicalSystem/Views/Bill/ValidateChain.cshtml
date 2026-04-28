@@ -1,0 +1,14 @@
+<h1>Blockchain Validation</h1>
+
+<p>PatientId: @ViewBag.PatientId</p>
+
+@if ((bool)ViewBag.IsValid)
+{
+    <h3 style="color:green;">✅ Chain is VALID (no tampering)</h3>
+}
+else
+{
+    <h3 style="color:red;">❌ Chain is BROKEN (tampering detected)</h3>
+}
+
+<a asp-action="Index" asp-route-patientId="@ViewBag.PatientId">Back to Bills</a>

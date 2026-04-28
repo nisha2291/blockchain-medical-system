@@ -1,0 +1,72 @@
+@model IEnumerable<BlockchainMedicalSystem.Models.Bill>
+
+@{
+    ViewData["Title"] = "Bills";
+}
+
+<h1>Bills</h1>
+
+<p>
+    <a asp-action="Create">Add Bill</a>
+</p>
+
+@if (ViewBag.PatientId != null)
+{
+    <p>
+        <a asp-action="ValidateChain" asp-route-patientId="@ViewBag.PatientId">
+            Validate Blockchain Chain for Patient
+        </a>
+    </p>
+}
+
+<style>
+    td.hashcol {
+        white-space: nowrap;
+        max-width: 240px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>BillId</th>
+            <th>Patient</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>BillDate</th>
+            <th>CreatedBy</th>
+            <th>PreviousHash</th>
+            <th>Hash</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        string prev = b.PreviousHash ?? "";
+        string hash = b.Hash ?? "";
+        string prevShort = prev.Length > 14 ? prev.Substring(0, 14) + "..." : prev;
+        string hashShort = hash.Length > 14 ? hash.Substring(0, 14) + "..." : hash;
+
+        <tr>
+            <td>@b.BillId</td>
+
+            <!-- ✅ Patient name comes from Bills.Include(Patient) -->
+            <td>@(b.Patient != null ? $"{b.Patient.Name} (ID: {b.PatientId})" : $"ID: {b.PatientId}")</td>
+
+
+
+<td>@b.Amount.ToString("0.00")</td>
+
+
+            <td>@b.Description</td>
+            <td>@b.BillDate</td>
+            <td>@b.CreatedBy</td>
+
+            <td class="hashcol" title="@prev">@prevShort</td>
+            <td class="hashcol" title="@hash">@hashShort</td>
+        </tr>
+    }
+    </tbody>
+</table>

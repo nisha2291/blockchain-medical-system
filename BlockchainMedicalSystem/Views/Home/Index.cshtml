@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .features {
+        padding: 60px 20px;
+    }
+
+    .feature-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-box h4 {
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    .cta {
+        background: #203a43;
+        color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .cta a {
+        margin-top: 15px;
+    }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <h1>Blockchain Medical System</h1>
+    <p>Secure • Transparent • Tamper-Proof Patient Records</p>
+</div>
+
+<!-- FEATURES -->
+<div class="container features">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>🔐 Secure Records</h4>
+                <p>Patient data is protected using blockchain technology.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>⛓ Blockchain Integrity</h4>
+                <p>Medical records cannot be altered once stored.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>🏥 Easy Access</h4>
+                <p>Doctors and patients can securely view data.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CALL TO ACTION -->
+<div class="cta">
+    <h2>Start Managing Patient Data Securely</h2>
+    <a class="btn btn-light btn-lg" href="/Patient">View Patients</a>
+</div>

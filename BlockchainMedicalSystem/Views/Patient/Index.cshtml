@@ -1,0 +1,41 @@
+
+
+
+
+@model IEnumerable<BlockchainMedicalSystem.Models.Patient>
+
+<h1>Patients</h1>
+
+<p>
+    <a asp-action="Create">Add New Patient</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Contact Number</th>
+            <th>Registration Date</th>
+            <th>Hash</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@item.Name</td>
+        <td>@item.Age</td>
+        <td>@item.Address</td>
+        <td>@item.ContactNumber</td>
+        <td>@item.RegistrationDate.ToString("yyyy-MM-dd")</td>
+        <td>@item.Hash</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@item.PatientId">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@item.PatientId">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

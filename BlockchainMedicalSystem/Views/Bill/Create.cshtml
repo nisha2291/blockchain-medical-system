@@ -1,0 +1,73 @@
+@model BlockchainMedicalSystem.Models.Bill
+@using BlockchainMedicalSystem.Models
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Add Bill (Medical Department)";
+    var patients = ViewBag.Patients as IEnumerable<Patient> ?? Enumerable.Empty<Patient>();
+}
+
+<h1>Add Bill (Medical Department)</h1>
+
+<p><b>Patients loaded:</b> @patients.Count()</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+        @foreach (var kv in ViewData.ModelState)
+        {
+            foreach (var err in kv.Value.Errors)
+            {
+                <li>@err.ErrorMessage</li>
+            }
+        }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" method="post">
+
+    <!-- ✅ Patient dropdown -->
+    <div class="form-group">
+        <label asp-for="PatientId" class="control-label">Patient</label>
+
+        <select asp-for="PatientId" class="form-control">
+            <option value="">-- Select Patient --</option>
+            @foreach (var p in patients)
+            {
+                <option value="@p.PatientId">@p.Name (ID: @p.PatientId)</option>
+            }
+        </select>
+
+        <span asp-validation-for="PatientId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-2">
+        <label asp-for="Amount" class="control-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-2">
+        <label asp-for="Description" class="control-label"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <!-- ✅ Removed BillDate input (it breaks saving with datetime-local formatting) -->
+
+    <!-- Hidden CreatedBy -->
+    <input type="hidden" asp-for="CreatedBy" />
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">Save Bill</button>
+        <a asp-action="Index" class="btn btn-link">Back to Bills</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+

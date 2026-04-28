@@ -1,0 +1,76 @@
+@{
+    var patient = ViewBag.Patient;
+    var hospitalBills = (List<BlockchainMedicalSystem.Models.Bill>)ViewBag.HospitalBills;
+    var patientBills = (List<BlockchainMedicalSystem.Models.Bill>)ViewBag.PatientBills;
+    bool chainOk = (bool)ViewBag.ChainOk;
+}
+
+<h1>Insurance Verification</h1>
+
+<p><b>Patient:</b> @patient.Name (ID: @patient.PatientId)</p>
+
+@if (chainOk)
+{
+    <p style="color:green;"><b>✅ Blockchain Chain Valid (No tampering)</b></p>
+}
+else
+{
+    <p style="color:red;"><b>❌ Blockchain Chain Broken (Tampering detected)</b></p>
+}
+
+<p><b>Matches:</b> @ViewBag.Matches | <b>Mismatches:</b> @ViewBag.Mismatches</p>
+
+<hr />
+
+<h3>Hospital/Medical Bills</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>BillId</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var b in hospitalBills)
+    {
+        <tr>
+            <td>@b.BillId</td>
+            <td>@b.Amount.ToString("0.00")</td>
+            <td>@b.Description</td>
+            <td>@b.BillDate</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h3>Patient Submitted Bills</h3>
+
+<p>
+    <a class="btn btn-primary"
+       asp-action="AddPatientBill"
+       asp-route-patientId="@patient.PatientId">Add Patient Bill</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>BillId</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var b in patientBills)
+    {
+        <tr>
+            <td>@b.BillId</td>
+            <td>@b.Amount.ToString("0.00")</td>
+            <td>@b.Description</td>
+            <td>@b.BillDate</td>
+        </tr>
+    }
+    </tbody>
+</table>
